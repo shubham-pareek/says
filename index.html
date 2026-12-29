@@ -1,183 +1,446 @@
 
-<!-- HER SPECIAL PHOTO SLIDESHOW -->
-
-<section class="princess-gallery">
-
-    <h2>Just Look At My Princess 👑❤️</h2>
-    <p class="gallery-intro">
-        Aapki har picture mere liye ek beautiful feeling hai. 🥹
-    </p>
-
-    <div class="princess-slider" id="princessSlider">
-
-        <div class="princess-slide active">
-            <img src="images/1.png" alt="My Princess">
-            <div class="slide-caption">Meri favourite smile ❤️</div>
-        </div>
-
-        <div class="princess-slide">
-            <img src="images/2.png" alt="My Princess">
-            <div class="slide-caption">Kitni pyaari hain aap! 🥹</div>
-        </div>
-
-        <div class="princess-slide">
-            <img src="images/3.png" alt="My Princess">
-            <div class="slide-caption">My beautiful princess 👑</div>
-        </div>
-
-        <div class="princess-slide">
-            <img src="images/4.png" alt="My Princess">
-            <div class="slide-caption">Aapki ek smile, sab kuch ❤️</div>
-        </div>
-
-        <div class="princess-slide">
-            <img src="images/5.png" alt="My Princess">
-            <div class="slide-caption">Meri favourite person 💗</div>
-        </div>
-
-        <div class="princess-slide">
-            <img src="images/6.png" alt="My Princess">
-            <div class="slide-caption">Nazar na lage aapko 🧿</div>
-        </div>
-
-        <div class="princess-slide">
-            <img src="images/7.png" alt="My Princess">
-            <div class="slide-caption">Aap bahut special hain ✨</div>
-        </div>
-
-        <div class="princess-slide">
-            <img src="images/8.png" alt="My Princess">
-            <div class="slide-caption">Always my favourite 💕</div>
-        </div>
-
-        <div class="princess-slide">
-            <img src="images/9.png" alt="My Princess">
-            <div class="slide-caption">My pretty girl 🥰</div>
-        </div>
-
-        <div class="princess-slide">
-            <img src="images/10.png" alt="My Princess">
-            <div class="slide-caption">I Love You Princess ❤️</div>
-        </div>
-
-    </div>
-
-    <div class="slider-controls">
-        <button onclick="changeSlide(-1)">❮</button>
-        <span id="slideNumber">1 / 10</span>
-        <button onclick="changeSlide(1)">❯</button>
-    </div>
-
-</section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title>
 
 <style>
-.princess-gallery {
-    text-align: center;
-    margin: 65px auto;
-    padding: 20px 10px;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.princess-gallery h2 {
-    color: #ffb6d9;
-    font-size: 30px;
-    text-shadow: 0 0 15px #ff3e91;
-}
-
-.gallery-intro {
-    color: #ffe1ef;
-    margin: 15px 0 30px;
-    line-height: 1.8;
-}
-
-.princess-slider {
-    position: relative;
-    max-width: 440px;
-    height: 530px;
-    margin: auto;
-    border-radius: 25px;
-    overflow: hidden;
-    border: 3px solid #ff9acb;
-    box-shadow: 0 0 35px #ff3e91;
-    background: #300b2a;
-}
-
-.princess-slide {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transform: scale(1.08);
-    transition: opacity 1s ease, transform 1.3s ease;
-    pointer-events: none;
-}
-
-.princess-slide.active {
-    opacity: 1;
-    transform: scale(1);
-    pointer-events: auto;
-}
-
-.princess-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.slide-caption {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    padding: 25px 10px;
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #18091e, #481538, #8c2858);
     color: white;
-    font-size: 20px;
-    font-weight: bold;
-    background: linear-gradient(transparent, #29001eeF);
-    text-shadow: 0 0 10px #ff69b4;
+    text-align: center;
+    overflow-x: hidden;
 }
 
-.slider-controls {
+section {
+    padding: 65px 20px;
+    position: relative;
+}
+
+h1, h2 {
+    color: #ffb6d5;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 52px);
+}
+
+h2 {
+    font-size: 30px;
+}
+
+p {
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.hero {
+    min-height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 25px;
-    margin-top: 20px;
-    color: #ffb6d9;
-    font-size: 18px;
+    padding: 30px 20px;
 }
 
-.slider-controls button {
-    padding: 12px 20px;
-    margin: 0;
+.hero h1 {
+    animation: glow 2s infinite alternate;
 }
 
-@media(max-width: 550px) {
-    .princess-slider {
-        height: 460px;
-        max-width: 100%;
+.hero p {
+    max-width: 650px;
+    margin: 15px auto;
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1.2s infinite;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 22px;
+    padding: 30px;
+    max-width: 750px;
+    margin: 25px auto;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+    backdrop-filter: blur(8px);
+}
+
+.sorry {
+    border: 1px solid #ff8ab9;
+}
+
+.photo-container {
+    max-width: 600px;
+    margin: 30px auto;
+    position: relative;
+}
+
+.photo-container img {
+    width: 100%;
+    height: 430px;
+    object-fit: contain;
+    background: rgba(0,0,0,0.2);
+    border-radius: 20px;
+    border: 3px solid #ffb6d5;
+    box-shadow: 0 10px 35px rgba(255,105,180,0.25);
+}
+
+.caption {
+    margin-top: 15px;
+    color: #ffd0e4;
+    font-size: 19px;
+}
+
+button {
+    background: linear-gradient(45deg, #ff4f91, #ff85b5);
+    color: white;
+    border: none;
+    padding: 13px 27px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 5px 20px rgba(255,105,180,0.4);
+}
+
+.promise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    max-width: 950px;
+    margin: 30px auto;
+}
+
+.promise {
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.promise span {
+    font-size: 35px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.final-message {
+    display: none;
+    font-size: 23px;
+    color: #ffc4dd;
+    margin-top: 25px;
+    animation: fadeIn 1.5s;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff8ab9;
+    animation: floatUp 8s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+footer {
+    padding: 30px 15px;
+    color: #ffc4dd;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4f91; }
+    to { text-shadow: 0 0 30px #ff9ac5; }
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+    }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
     }
 }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 600px) {
+    section { padding: 50px 16px; }
+    .card { padding: 22px; }
+    .photo-container img { height: 330px; }
+    p { font-size: 16px; }
+}
 </style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+<div id="hearts"></div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="heart">❤️</div>
+    <h1>For Someone Very Special</h1>
+    <p>
+        Aap meri life ka ek bahut hi special hissa hain.
+        Shayad main har baar apni feelings sahi se express nahi kar pata,
+        lekin aaj dil se kuch kehna chahta hoon.
+    </p>
+    <button onclick="document.getElementById('sorry').scrollIntoView({behavior:'smooth'})">
+        Read My Heart ❤️
+    </button>
+</section>
+
+<!-- HEARTFELT SORRY -->
+<section id="sorry">
+    <h2>I'm Truly Sorry 🥺</h2>
+
+    <div class="card sorry">
+        <p>
+            Sabse pehle, main dil se Aapse maafi maangna chahta hoon.
+            Mujhe pata hai ki meri kuch baaton aur actions se Aapko hurt hua hai.
+            Shayad us waqt mujhe samajh nahi aaya ki meri baatein
+            Aapko kitna takleef de sakti hain.
+            <br><br>
+
+            Main apni galtiyon ko justify nahi karna chahta.
+            Jo bhi hua, uski responsibility main leta hoon.
+            Kaash main us waqt ruk kar Aapki feelings ko samajh pata
+            aur aapko hurt karne se pehle soch pata.
+            <br><br>
+
+            Aap mere liye bahut important hain.
+            Main kabhi nahi chahta ki meri wajah se Aapki smile kam ho
+            ya Aapko lage ki Aapki feelings ki koi value nahi hai.
+            <br><br>
+
+            Main sirf Sorry bolkar sab kuch theek hone ki expectation
+            nahi rakhta. Main apne actions se prove karna chahta hoon
+            ki main apni galtiyon se seekh raha hoon.
+            <br><br>
+
+            Please mujhe maaf kar dijiye.
+            Main dil se sorry hoon. ❤️
+        </p>
+    </div>
+</section>
+
+<!-- PROMISES -->
+<section>
+    <h2>Some Promises From My Heart 💗</h2>
+
+    <div class="promise-grid">
+
+        <div class="promise">
+            <span>❤️</span>
+            <h3>Your Feelings Matter</h3>
+            <p>Main hamesha Aapki feelings ko samajhne aur respect karne ki koshish karunga.</p>
+        </div>
+
+        <div class="promise">
+            <span>👑</span>
+            <h3>Princess Treatment</h3>
+            <p>Aapko special feel karwana sirf words nahi, meri actions mein bhi dikhega.</p>
+        </div>
+
+        <div class="promise">
+            <span>🤝</span>
+            <h3>Respect Always</h3>
+            <p>Chahe situation kaisi bhi ho, Aapki respect mere liye important rahegi.</p>
+        </div>
+
+        <div class="promise">
+            <span>🥺</span>
+            <h3>Learn From Mistakes</h3>
+            <p>Main apni mistakes accept karunga aur unhe repeat na karne ki poori koshish karunga.</p>
+        </div>
+
+        <div class="promise">
+            <span>🌹</span>
+            <h3>Show Love Through Actions</h3>
+            <p>Main sirf kehna nahi, apne behaviour se bhi apna pyaar dikhana chahta hoon.</p>
+        </div>
+
+        <div class="promise">
+            <span>💞</span>
+            <h3>Never Take You For Granted</h3>
+            <p>Main Aapki presence aur Aapke efforts ki value karunga.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section>
+    <h2>Our Beautiful Memories 📸</h2>
+
+    <p>Some moments that will always be special to my heart. ❤️</p>
+
+    <div class="photo-container">
+        <img id="slideshow" src="images/1.png" alt="Our memory">
+        <div class="caption" id="caption">A beautiful memory ❤️</div>
+    </div>
+
+    <button onclick="previousPhoto()">❮ Previous</button>
+    <button onclick="nextPhoto()">Next ❯</button>
+</section>
+
+<!-- LOVE MESSAGE -->
+<section>
+    <h2>One More Thing... ❤️</h2>
+
+    <div class="card">
+        <p>
+            I don't know how to explain everything that I feel for You.
+            Kabhi kabhi words kam pad jaate hain apni feelings express karne ke liye.
+            <br><br>
+
+            Aapki smile, Aapki baatein aur Aapka saath mere liye bahut special hai.
+            Main perfect nahi hoon, mujhse mistakes hoti hain,
+            lekin meri feelings Aapke liye genuine hain.
+            <br><br>
+
+            Main chahta hoon ki hum ek dusre ko samjhein,
+            ek dusre ki respect karein aur har situation mein
+            honestly communicate karein.
+            <br><br>
+
+            I love You, not just for the beautiful moments,
+            but because Aap meri life mein itni special jagah rakhti hain.
+            ❤️
+        </p>
+    </div>
+</section>
+
+<!-- FINAL SURPRISE -->
+<section>
+    <h2>A Little Surprise For You 🎁</h2>
+
+    <p>
+        Ek last baat jo main Aapse kehna chahta hoon...
+    </p>
+
+    <button onclick="showSurprise()">Open My Heart ❤️</button>
+
+    <div class="final-message" id="finalMessage">
+        I LOVE YOU SO MUCH! ❤️🥺
+        <br><br>
+        Aap meri life ke bahut special person hain.
+        <br>
+        I'm truly sorry. Please keep smiling. 🌹
+    </div>
+</section>
+
+<footer>
+    Made with lots of love ❤️
+    <br>
+    Forever Special 🌙
+</footer>
 
 <script>
-let currentSlide = 0;
-let slides = document.querySelectorAll(".princess-slide");
+const captions = [
+    "A beautiful memory ❤️",
+    "A moment to remember 🌹",
+    "You make everything special 💗",
+    "A smile worth everything 😊",
+    "My favourite memories 🥺",
+    "Every picture tells a story 💞",
+    "A special place in my heart ❤️",
+    "Memories I cherish 🌸",
+    "You are precious 👑",
+    "Always special to me 💖"
+];
 
-function showSlide(index) {
-    slides[currentSlide].classList.remove("active");
+let currentPhoto = 1;
+let slideTimer;
 
-    currentSlide = (index + slides.length) % slides.length;
+function showPhoto() {
+    document.getElementById("slideshow").src =
+        "images/" + currentPhoto + ".png";
 
-    slides[currentSlide].classList.add("active");
-
-    document.getElementById("slideNumber").textContent =
-        (currentSlide + 1) + " / " + slides.length;
+    document.getElementById("caption").textContent =
+        captions[currentPhoto - 1];
 }
 
-function changeSlide(direction) {
-    showSlide(currentSlide + direction);
+function nextPhoto() {
+    currentPhoto = currentPhoto >= 10 ? 1 : currentPhoto + 1;
+    showPhoto();
+    restartTimer();
 }
 
-// Automatic romantic slideshow
-setInterval(() => {
-    showSlide(currentSlide + 1);
-}, 3500);
+function previousPhoto() {
+    currentPhoto = currentPhoto <= 1 ? 10 : currentPhoto - 1;
+    showPhoto();
+    restartTimer();
+}
+
+function startTimer() {
+    slideTimer = setInterval(() => {
+        currentPhoto = currentPhoto >= 10 ? 1 : currentPhoto + 1;
+        showPhoto();
+    }, 3500);
+}
+
+function restartTimer() {
+    clearInterval(slideTimer);
+    startTimer();
+}
+
+function showSurprise() {
+    document.getElementById("finalMessage").style.display = "block";
+    createHearts(20);
+}
+
+function createHearts(count) {
+    const container = document.getElementById("hearts");
+
+    for (let i = 0; i < count; i++) {
+        const heart = document.createElement("div");
+        heart.className = "floating-heart";
+        heart.textContent = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+        heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+        container.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 10000);
+    }
+}
+
+showPhoto();
+startTimer();
+
+setInterval(() => createHearts(3), 1800);
 </script>
+
+</body>
+</html>
